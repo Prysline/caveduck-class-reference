@@ -217,16 +217,7 @@ function enrichClasses(items) {
       ...meta,
       searchText: [
         item.name,
-        item.declaration,
-        item.category,
-        meta.usageCategory,
-        meta.usageTags.join(" "),
-        meta.previewType,
-        meta.purpose,
-        meta.requirements.join(" "),
-        meta.riskTags.join(" "),
-        meta.familyKey,
-        meta.variantKey,
+        item.cssText,
       ]
         .join(" ")
         .toLowerCase(),
