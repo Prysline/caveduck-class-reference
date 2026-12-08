@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS 更新資訊 | Caveduck Class Reference</title>
+  <link rel="stylesheet" href="./styles.css?v=2026-12-08-migration">
+  <script src="./css-update.js?v=2026-12-08-migration" defer></script>
+</head>
+<body>
+  <nav class="ccr-site-nav" aria-label="網站導覽">
+  <a href="./">Class 查詢</a>
+  <a href="./css-update.html" aria-current="page">CSS 更新資訊</a>
+  <a href="./html-converter.html">HTML 檢查與轉換</a>
+</nav>
+  <main class="ccr-update">
+    <header class="ccr-update-intro">
+      <h1>CSS 更新資訊</h1>
+      <p>2026-12-08 比對。主站查詢與預覽使用 <a href="./assets/caveduck-v2026-12-08.css"><code>1ths2kywnyae7.css</code></a> 的內容，基準為查詢站原先載入的 <a href="./assets/caveduck.css"><code>assets/caveduck.css</code></a>。</p>
+      <p>舊檔有 2,172 個完整 class，新檔有 4,691 個，其中 1,928 個同名。以下是兩份 CSS 的靜態比對。角色頁或聊天室仍須確認樣式載入與 HTML 保留情況。</p>
+    </header>
+
+    <section class="ccr-update-panel" aria-labelledby="update-lookup">
+      <h2 id="update-lookup">查詢 class 變更</h2>
+      <label class="ccr-tool-field" for="updateQuery">搜尋 class 名稱</label>
+      <input id="updateQuery" type="search" placeholder="例如 bg-primary、md:flex-col" autocomplete="off" disabled>
+      <div id="updateGroups" class="ccr-update-groups" role="group" aria-label="變更類型">
+        <button type="button" data-group="removed" aria-pressed="true" disabled><strong>舊檔獨有</strong><span>244</span></button>
+        <button type="button" data-group="added" aria-pressed="false" disabled><strong>新檔獨有</strong><span>2,763</span></button>
+        <button type="button" data-group="changed" aria-pressed="false" disabled><strong>同名規則差異</strong><span>272</span></button>
+        <button type="button" data-group="fragments" aria-pressed="false" disabled><strong>選擇器片段</strong><span>48</span></button>
+      </div>
+      <p id="updateStatus" role="status" tabindex="-1">載入 class 差異中…</p>
+      <div id="updateExamples" class="ccr-update-examples" aria-label="已核對的替換與行為變更">
+        <article data-group="removed" data-names="bg-duck-yellow" data-spotlight>
+          <h3><code>bg-duck-yellow</code></h3>
+          <div class="ccr-swatches"><figure><span class="ccr-swatch" style="--swatch:#ffb400" aria-hidden="true"></span><figcaption>舊版 <code>#ffb400</code></figcaption></figure><p>新版缺少此 class</p></div>
+          <p>保留原鴨黃可寫 <code>style="background-color:#ffb400"</code>。</p>
+        </article>
+        <article data-group="changed" data-names="bg-primary bg-cb-primary-500" data-spotlight>
+          <h3><code>bg-primary</code></h3>
+          <p>預設主題</p>
+          <div class="ccr-swatches">
+  <figure><span class="ccr-swatch" style="--swatch:#bc1e51" aria-hidden="true"></span><figcaption>舊版 <code>#bc1e51</code></figcaption></figure>
+  <figure><span class="ccr-swatch" style="--swatch:#df205d" aria-hidden="true"></span><figcaption>新版 <code>#df205d</code></figcaption></figure>
+</div>
+          <p>亮色主題</p>
+          <div class="ccr-swatches">
+  <figure><span class="ccr-swatch" style="--swatch:#ffb400" aria-hidden="true"></span><figcaption>舊版 <code>#ffb400</code></figcaption></figure>
+  <figure><span class="ccr-swatch" style="--swatch:#ff5088" aria-hidden="true"></span><figcaption>新版 <code>#ff5088</code></figcaption></figure>
+</div>
+        </article>
+        <article data-group="removed" data-names="prose-invert light:prose dark:prose-invert">
+          <h3><code>prose-invert</code>、<code>light:prose</code></h3>
+          <p>兩個舊寫法在新檔缺席。新版 <code>dark:prose-invert</code> 需要元素本身或祖先帶有 <code>.dark</code>。一般的 <code>prose</code> 保留。</p>
+        </article>
+        <article data-group="removed" data-names="border-1 max-h-[100dvh] bg-[#000000] border max-h-dvh bg-black">
+          <h3>已核對的 class 替換</h3>
+          <ul>
+            <li><code>border-1</code> → <code>border</code></li>
+            <li><code>max-h-[100dvh]</code> → <code>max-h-dvh</code></li>
+            <li><code>bg-[#000000]</code> → <code>bg-black</code></li>
+          </ul>
+        </article>
+        <article data-group="removed" data-names="h-64 w-[130px] rounded-[12px]">
+          <h3><code>h-64</code>、<code>w-[130px]</code>、<code>rounded-[12px]</code></h3>
+          <p>新檔缺席。可分別用 inline style 的 <code>height:16rem</code>、<code>width:130px</code>、<code>border-radius:12px</code> 保留尺寸。</p>
+        </article>
+        <article data-group="removed" data-names="hover:scale-110 md:flex-col scale-110 flex-col">
+          <h3><code>hover:scale-110</code>、<code>md:flex-col</code></h3>
+          <p>新檔缺席。<code>scale-110</code> 和 <code>flex-col</code> 仍在，直接替換會失去滑鼠懸停或斷點條件。</p>
+        </article>
+      </div>
+      <div id="updateResults"></div>
+      <div id="updatePager" class="ccr-tool-actions" hidden>
+        <button id="updatePrevious" type="button">上一頁</button>
+        <span id="updatePage"></span>
+        <button id="updateNext" type="button">下一頁</button>
+      </div>
+    </section>
+
+    <details class="ccr-update-panel ccr-update-method">
+      <summary>計數方式與適用範圍</summary>
+      <dl>
+        <dt>舊檔獨有（244）</dt>
+        <dd>舊檔有完整 class 名稱，新檔的選擇器找不到同名 class。</dd>
+        <dt>新檔獨有（2,763）</dt>
+        <dd>完整名稱只出現在新檔，包含 utility、平台元件及條件用的 class。主查詢採瀏覽器解析後仍有宣告的規則，Chrome 會略過 <code>[-webkit-touch-callout:none]</code>、<code>origin-[--radix-dropdown-menu-content-transform-origin]</code> 和 <code>z-[N]</code> 的宣告。</dd>
+        <dt>同名規則有差異（272）</dt>
+        <dd>兩份檔案都出現，條件或宣告文字有差異。比對已拆開選擇器群組並正規化部分空白，仍可能包含顏色序列化差異。變數值獨立變動的例子另列於說明卡片。</dd>
+        <dt>舊選擇器片段（48）</dt>
+        <dd>例如舊檔的 <code>.dark\: \!bg-transparent</code> 含有實際空白。冒號結尾的片段獨立列出，未計入完整 class。</dd>
+      </dl>
+    </details>
+
+  </main>
+</body>
+</html>

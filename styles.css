@@ -1732,9 +1732,6 @@ body[data-preview-bg="background"] .ccr-compare-card-preview {
     grid-template-columns: 190px minmax(0, 1fr);
   }
 
-  .ccr-detail {
-    display: none;
-  }
 }
 
 @media (max-width: 760px) {
@@ -1834,17 +1831,6 @@ body[data-preview-bg="background"] .ccr-compare-card-preview {
     padding: 12px;
   }
 
-  .ccr-detail {
-    display: block;
-    padding: 0 12px 16px;
-  }
-
-  .ccr-detail-card {
-    position: static;
-    max-height: none;
-    overflow: visible;
-  }
-
   .ccr-list-head {
     display: none;
   }
@@ -1917,9 +1903,15 @@ body[data-preview-bg="background"] .ccr-compare-card-preview {
     min-height: 56px;
   }
 
-  /* ==========================================================================
-     手機版滿版彈出視窗 (方案 B)
-     ========================================================================== */
+}
+
+@media (max-width: 1120px) {
+  .ccr-detail-card {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+
   .ccr-detail {
     position: fixed !important;
     bottom: 0;
@@ -1965,4 +1957,149 @@ body[data-preview-bg="background"] .ccr-compare-card-preview {
     text-align: center;
     box-shadow: 0 2px 5px rgba(0,0,0,0.05);
   }
+}
+
+
+.ccr-site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  padding: 8px clamp(12px, 3vw, 26px);
+  border-bottom: 1px solid var(--ccr-border);
+  background: var(--ccr-surface);
+}
+
+.ccr-site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 4px 12px;
+  border-radius: 7px;
+  color: var(--ccr-text);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ccr-site-nav a:hover,
+.ccr-site-nav a[aria-current="page"] {
+  background: var(--ccr-accent-soft);
+  color: var(--ccr-accent-strong);
+}
+
+.ccr-site-nav a:focus-visible,
+.ccr-update :focus-visible {
+  outline: 2px solid var(--ccr-accent);
+  outline-offset: 2px;
+}
+
+.ccr-update {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(14px, 3vw, 36px);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.ccr-update-intro { margin-bottom: 20px; }
+.ccr-update h1 { margin: 0 0 6px; font-size: clamp(27px, 5vw, 38px); line-height: 1.2; }
+.ccr-update h2 { margin: 0 0 10px; font-size: 20px; }
+.ccr-update p { margin: 0 0 8px; }
+.ccr-update a { color: var(--ccr-accent-strong); }
+.ccr-update code { color: var(--ccr-code); }
+.ccr-update [hidden] { display: none; }
+
+.ccr-update-panel {
+  padding: clamp(14px, 2vw, 22px);
+  border: 1px solid var(--ccr-border);
+  border-radius: 12px;
+  background: var(--ccr-surface);
+}
+
+.ccr-update-panel + .ccr-update-panel { margin-top: 14px; }
+.ccr-tool-field { display: block; font-weight: 700; }
+.ccr-update input[type="search"], .ccr-update textarea, .ccr-update button {
+  border: 1px solid var(--ccr-border-strong);
+  border-radius: 7px;
+  background: var(--ccr-surface);
+  color: var(--ccr-text);
+  font: inherit;
+}
+.ccr-update input[type="search"], .ccr-update textarea {
+  display: block;
+  width: 100%;
+  margin: 6px 0 10px;
+  padding: 9px 12px;
+}
+.ccr-update textarea { font: 14px/1.55 ui-monospace, Consolas, monospace; resize: vertical; }
+.ccr-update button { min-height: 40px; padding: 7px 12px; cursor: pointer; }
+.ccr-update button:disabled { opacity: .65; cursor: default; }
+
+.ccr-update-groups {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 12px;
+}
+.ccr-update-groups button { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px; text-align: left; }
+.ccr-update-groups button span { font-variant-numeric: tabular-nums; }
+.ccr-update-groups button[aria-pressed="true"], .ccr-update button.ccr-tool-primary {
+  background: var(--ccr-accent-soft);
+  border-color: var(--ccr-accent);
+  color: var(--ccr-accent-strong);
+  font-weight: 700;
+}
+
+#updateStatus, .ccr-tool-status { color: var(--ccr-muted); font-size: 14px; }
+.ccr-tool-status:empty { display: none; }
+.ccr-update-examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.ccr-update-examples article {
+  min-width: 0;
+  padding: 11px 14px;
+  border: 1px solid var(--ccr-border);
+  border-radius: 8px;
+  background: var(--ccr-surface-soft);
+}
+.ccr-update-examples h3 { margin: 0 0 6px; font-size: 15px; }
+.ccr-update-examples p, .ccr-update-examples ul { margin: 0 0 4px; font-size: 14px; }
+.ccr-update-examples ul { list-style: disc; padding-inline-start: 20px; }
+.ccr-swatches { display: flex; flex-wrap: wrap; gap: 5px 18px; margin-bottom: 5px; }
+.ccr-swatches figure { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 13px; }
+.ccr-swatch { width: 29px; height: 24px; border-radius: 5px; border: 1px solid var(--ccr-border-strong); background: var(--swatch); }
+
+.ccr-update-results, .ccr-issues { margin: 0; padding: 0; list-style: none; }
+.ccr-update-results li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--ccr-border);
+}
+.ccr-update-results span, .ccr-issues small { color: var(--ccr-muted); font-size: 12px; }
+.ccr-update-method summary { cursor: pointer; font-weight: 700; }
+.ccr-update-method dt { margin-top: 8px; font-weight: 700; }
+.ccr-update-method dd { margin-inline-start: 0; color: var(--ccr-muted); }
+
+.ccr-tool-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; }
+.ccr-review-heading { justify-content: space-between; margin: 0 0 8px; }
+.ccr-review-heading h2 { margin: 0; }
+.ccr-issues li { padding: 7px 0; border-bottom: 1px solid var(--ccr-border); }
+.ccr-issues li label { cursor: pointer; }
+.ccr-issues small { margin-inline-start: 10px; }
+.ccr-issues p { margin: 3px 0 0; }
+.ccr-issues input { margin-inline-end: 6px; }
+.ccr-compare-source { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
+
+@media (max-width: 560px) {
+  .ccr-site-nav { gap: 2px 4px; }
+  .ccr-site-nav a { padding-inline: 8px; font-size: 13px; }
+  .ccr-update-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ccr-compare-source { grid-template-columns: minmax(0, 1fr); gap: 0; }
 }

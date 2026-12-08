@@ -4,15 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Caveduck Class Reference</title>
-    <link rel="stylesheet" href="./assets/caveduck.css" />
-    <link rel="stylesheet" href="./styles.css?v=compare-vertical-cards-v1" />
+    <link rel="stylesheet" href="./assets/caveduck-v2026-12-08.css" />
+    <link rel="stylesheet" href="./styles.css?v=2026-12-08-migration" />
   </head>
   <body>
+    <nav class="ccr-site-nav" aria-label="網站導覽">
+      <a href="./" aria-current="page">Class 查詢</a>
+      <a href="./css-update.html">CSS 更新資訊</a>
+      <a href="./html-converter.html">HTML 檢查與轉換</a>
+    </nav>
     <div class="ccr-shell">
       <header class="ccr-topbar">
         <div class="ccr-title-block">
           <h1>Caveduck Class Reference</h1>
-          <p>快速查找可替代 inline style 的既有 class</p>
+          <p>查詢和比較新版 Caveduck CSS class</p>
         </div>
         <label class="ccr-search" for="classSearch">
           <svg aria-hidden="true" viewBox="0 0 24 24">
@@ -71,13 +76,13 @@
             <details class="ccr-variant-info">
               <summary>寫法差異說明 ▸</summary>
               <div class="ccr-variant-desc">
-                <p><strong>一般</strong> — 直接加在 <code>class=""</code>，永遠生效。<br><code>&lt;span class="bg-duck-primary"&gt;</code></p>
+                <p><strong>一般</strong> — 例如在 <code>class=""</code> 中使用新版背景色。<br><code>&lt;span class="bg-cb-primary-500"&gt;</code></p>
                 <p><strong>hover:</strong> — 滑鼠移入時觸發。<br><code>&lt;span class="hover:opacity-80"&gt;</code></p>
                 <p><strong>focus:</strong> — 鍵盤 Tab 或點擊輸入框聚焦時觸發。</p>
                 <p><strong>active:</strong> — 滑鼠按下未放開時觸發。</p>
                 <p><strong>disabled:</strong> — 元素帶有 <code>disabled</code> 屬性時觸發。</p>
-                <p><strong>dark:</strong> — 系統或手動切換到深色模式時觸發。</p>
-                <p><strong>group- / peer-</strong> — 需父層 / 前一兄弟元素分別帶有 <code>class="group"</code> / <code>class="peer"</code>，才能在對應互動時觸發。<br><code>&lt;div class="group"&gt;&lt;span class="group-hover:text-white"&gt;</code></p>
+                <p><strong>dark: / light:</strong> — 需符合 <code>.dark</code> / <code>.light</code> 的選擇器條件。</p>
+                <p><strong>group- / peer-</strong> — 需父層 / 前一兄弟元素分別帶有 <code>class="group"</code> / <code>class="peer"</code>，才能在對應互動時觸發。<br><code>&lt;div class="group"&gt;&lt;span class="group-hover:opacity-100"&gt;</code></p>
                 <p><strong>aria-</strong> — 元素帶有對應 aria-* 屬性且符合條件時觸發。</p>
                 <p><strong>responsive</strong> — sm: / md: / lg: 等斷點 variant，超過指定螢幕寬度才生效。</p>
               </div>
@@ -126,6 +131,7 @@
     </div>
 
     <div id="toast" class="ccr-toast" role="status" aria-live="polite">Copied</div>
-    <script src="./app.js?v=compare-vertical-cards-v2"></script>
+    <script src="./class-selectors.js?v=2026-12-08-migration"></script>
+    <script src="./app.js?v=2026-12-08-migration"></script>
   </body>
 </html>

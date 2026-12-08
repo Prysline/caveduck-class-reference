@@ -1,4 +1,4 @@
-const CSS_URL = "./assets/caveduck.css";
+const CSS_URL = "./assets/caveduck-v2026-12-08.css";
 const OBJECT_TEST_PATTERN_URL = "./assets/object-fit-test-pattern.svg";
 const PAGE_SIZE = 80;
 const FAMILY_LIMIT = 20;
@@ -38,6 +38,7 @@ const variantOrder = [
   "active:",
   "disabled:",
   "dark:",
+  "light:",
   "group-",
   "peer-",
   "aria-",
@@ -169,7 +170,7 @@ function bindEvents() {
       render();
 
       // 在手機版上，當點擊「同系列」的 class 換頁時，自動把視窗拉起來顯示內容
-      if (window.innerWidth <= 760) {
+      if (window.matchMedia("(max-width: 1120px)").matches) {
         document.querySelector('.ccr-detail')?.classList.add('is-active');
       }
       return;
@@ -183,14 +184,17 @@ function bindEvents() {
 }
 
 function parseClasses(cssText) {
-  const cleanCss = cssText.replace(/@import[^;]+;/g, "");
-  const sheet = new CSSStyleSheet();
-  sheet.replaceSync(cleanCss);
+  const sheet = referenceSheet(cssText);
   const classMap = new Map();
 
   walkRules(sheet.cssRules, (rule) => {
     if (!rule.selectorText || !rule.style) return;
     if (!summarizeDeclaration(rule.style.cssText)) return;
+
+    const conditions = [];
+    for (let parent = rule.parentRule; parent; parent = parent.parentRule) {
+      if (parent.conditionText) conditions.unshift(parent.conditionText);
+    }
 
     extractClassNames(rule.selectorText).forEach((name) => {
       if (!isReferenceClass(name)) return;
@@ -202,6 +206,7 @@ function parseClasses(cssText) {
         declaration,
         cssText,
         category: existing?.category || categorize(name, declaration),
+        conditions: new Set([...(existing?.conditions || []), ...conditions]),
       });
     });
   });
@@ -246,37 +251,6 @@ function buildMetadata(item) {
   };
 }
 
-function walkRules(rules, visit) {
-  Array.from(rules).forEach((rule) => {
-    if (rule.cssRules) walkRules(rule.cssRules, visit);
-    visit(rule);
-  });
-}
-
-function extractClassNames(selectorText) {
-  const found = new Set();
-  const regex = /\.((?:\\.|[A-Za-z0-9_!/\-[\].])+)/g;
-  let match;
-  while ((match = regex.exec(selectorText))) {
-    found.add(cssUnescape(match[1]));
-  }
-  return found;
-}
-
-function cssUnescape(value) {
-  return value
-    .replace(/\\([0-9a-fA-F]{1,6})\s?/g, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
-    .replace(/\\(.)/g, "$1");
-}
-
-function isReferenceClass(name) {
-  if (!name || name.length > 96) return false;
-  if (name.endsWith(":")) return false;
-  if (/^\d/.test(name)) return false;
-  if (name.includes("://") || name.includes(".com")) return false;
-  return /[A-Za-z_-]/.test(name);
-}
-
 function summarizeDeclaration(cssText) {
   return cssText
     .split(";")
@@ -302,9 +276,19 @@ function categorize(name, declaration) {
   return "Utilities";
 }
 
+function variantBoundary(name) {
+  let depth = 0;
+  let start = 0;
+  for (const token of name.matchAll(/\\.|[\[\]:]/g)) {
+    if (token[0] === "[") depth++;
+    if (token[0] === "]") depth--;
+    if (token[0] === ":" && depth === 0) start = token.index + 1;
+  }
+  return start;
+}
+
 function stripVariants(name) {
-  const parts = name.split(":");
-  return parts[parts.length - 1].replace(/^!/, "").replace(/^-/, "");
+  return name.slice(variantBoundary(name)).replace(/^!|!$/g, "").replace(/^-/, "");
 }
 
 function detectPreviewType(base, declarations, name) {
@@ -334,7 +318,7 @@ function detectUsageTags(base, declarations, name, riskTags) {
   if (isMobileRisk(base, declarations)) tags.push("手機檢查");
   // 含 : 的 class 是 variant（hover: / focus: / active: / dark: / sm: 等），
   // group- / peer- / aria- 開頭的需要父層條件
-  if (name.includes(":") || /^(group|peer|aria)-/.test(base)) tags.push("選擇器變體");
+  if (variantBoundary(name) > 0 || /^(group|peer|aria)-/.test(base)) tags.push("選擇器變體");
   if (/^(font|text|leading|tracking|truncate|line-clamp|whitespace|break|prose|decoration|underline)/.test(base)) tags.push("文字排版");
   if (/^(bg|text|border|fill|stroke|accent|caret|from|via|to)-/.test(base) || hasDeclarationLike(declarations, /(color|background)/)) tags.push("色彩");
   if (/^(shadow|blur|backdrop|filter|opacity|rounded|border|gradient|animate|transition|rotate|scale|translate)/.test(base)) tags.push("裝飾");
@@ -355,6 +339,12 @@ function detectRiskTags(base, declarations, name, previewType) {
 }
 
 function detectRequirements(base, declarations, name, previewType) {
+  const theme = /^(dark|light):/.exec(name)?.[1];
+  if (theme) return [
+    '寫在 class 屬性：class="' + name + '"',
+    "新版需要元素本身或祖先帶有 ." + theme + "。若疊加其他變體，仍需符合其條件。",
+  ];
+
   if (/^(top|right|bottom|left|inset|z-)/.test(base)) return ["需搭配 position: relative / absolute / fixed / sticky；單獨使用時可能沒有可見效果。"];
   if (/^(truncate|text-ellipsis|line-clamp)/.test(base)) return ["需有寬度限制與 overflow 條件，文字超出時才看得出效果。"];
   if (/^(gap|space-[xy])/.test(base)) return ["需套在 flex / grid 或有多個子元素的容器上。"];
@@ -362,24 +352,20 @@ function detectRequirements(base, declarations, name, previewType) {
 
   // Variant 用法說明
   if (/^hover:/.test(name)) return [
-    "寫在 class 屬性：class=\"hover:" + base + "\"",
+    "寫在 class 屬性：class=\"" + name + "\"",
     "效果在滑鼠 hover 時觸發，靜態頁面無法預覽。",
   ];
   if (/^focus:/.test(name)) return [
-    "寫在 class 屬性：class=\"focus:" + base + "\"",
+    "寫在 class 屬性：class=\"" + name + "\"",
     "效果在元素取得焦點（Tab / 點擊輸入框）時觸發。",
   ];
   if (/^active:/.test(name)) return [
-    "寫在 class 屬性：class=\"active:" + base + "\"",
+    "寫在 class 屬性：class=\"" + name + "\"",
     "效果在滑鼠按下不放（active 狀態）時觸發。",
   ];
   if (/^disabled:/.test(name)) return [
-    "寫在 class 屬性：class=\"disabled:" + base + "\"",
+    "寫在 class 屬性：class=\"" + name + "\"",
     "需要元素同時帶有 disabled 屬性才會套用。",
-  ];
-  if (/^(dark|light):/.test(name)) return [
-    "寫在 class 屬性：class=\"dark:" + base + "\"",
-    "依系統 / 手動切換的深淺色模式決定是否套用。",
   ];
   if (/^group-/.test(name)) return [
     "父元素需有 class=\"group\"，本 class 才會在對應互動時觸發。",
@@ -393,11 +379,11 @@ function detectRequirements(base, declarations, name, previewType) {
     "需對應元素帶有 aria-* 屬性並符合條件時才套用。",
     "例：aria-checked: 在 aria-checked=\"true\" 時生效。",
   ];
-  if (name.includes(":") && /^(sm|md|lg|xl|2xl):/.test(name)) return [
+  if (variantBoundary(name) > 0 && /^(sm|md|lg|xl|2xl):/.test(name)) return [
     "響應式斷點 variant，只在特定螢幕寬度以上時套用。",
     "Caveduck 環境不保證響應式 variant 完整支援，需自行確認。",
   ];
-  if (name.includes(":")) return [
+  if (variantBoundary(name) > 0) return [
     "此 class 為 variant 寫法，需在對應條件成立時才會生效。",
     "寫在 class 屬性：class=\"" + name + "\"",
   ];
@@ -443,12 +429,12 @@ function variantKeyFor(name) {
   if (/^focus(-within|-visible)?:/.test(name) || /^focus:/.test(name)) return "focus:";
   if (/^active:/.test(name)) return "active:";
   if (/^disabled:/.test(name)) return "disabled:";
-  if (/^(dark|light):/.test(name)) return "dark:";
-  if (/^(sm|md|lg|xl|2xl):/.test(name)) return "responsive";
+  if (/^(dark|light):/.test(name)) return name.split(":")[0] + ":";
+  if (/^(?:(?:max-)?(?:sm|md|lg|xl|2xl)|(?:min|max)-\[[^\]]+\]):/.test(name)) return "responsive";
   if (/^group/.test(name)) return "group-";
   if (/^peer/.test(name)) return "peer-";
   if (/^aria/.test(name)) return "aria-";
-  if (name.includes(":")) return "其他 variant";
+  if (variantBoundary(name) > 0) return "其他 variant";
   return "一般";
 }
 
@@ -488,8 +474,8 @@ function isMobileRisk(base, declarations) {
 }
 
 function isCaveduckSpecific(name, declarations) {
-  return /(duck|dgray|caveduck|official|bottom-bar|character-|wedding|snapshot|album-swiper|font-(pretendard|notoKr|racing|playfair|cormorant))/i.test(name) ||
-    /(duck|dgray|caveduck|wedding|font-cormorant|font-playfair|font-racing|font-pretendard)/i.test(serializeDeclarations(declarations));
+  return /((?:^|-)cb-|duck|dgray|caveduck|official|bottom-bar|character-|wedding|snapshot|album-swiper|font-(pretendard|notoKr|racing|playfair|cormorant))/i.test(name) ||
+    /(--color-cb-|duck|dgray|caveduck|wedding|font-cormorant|font-playfair|font-racing|font-pretendard)/i.test(serializeDeclarations(declarations));
 }
 
 function previewTypeLabel(type) {
@@ -787,7 +773,7 @@ function selectClass(name) {
   });
 
   //當使用者主動點選 Class 觸發 selectClass 時，才把手機版彈窗拉起來
-  if (window.innerWidth <= 760) {
+  if (window.matchMedia("(max-width: 1120px)").matches) {
     document.querySelector('.ccr-detail')?.classList.add('is-active');
   }
 }
@@ -805,7 +791,7 @@ function renderDetail() {
     </section>
     <section class="ccr-detail-section">
       <h3>必要搭配</h3>
-      ${listMarkup(item.requirements)}
+      ${listMarkup([...item.requirements, ...Array.from(item.conditions, (condition) => "CSS 條件 " + condition)])}
     </section>
     <section class="ccr-detail-section">
       <h3>常見誤用</h3>

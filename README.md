@@ -32,9 +32,18 @@
 - 瀏覽器快取
 - `index.html` 內對資產的版本字串
 
-目前有版本字串的檔案：
+新版查詢及預覽共同使用 `assets/caveduck-v2026-12-08.css`，更新頁使用 `assets/css-update-2026-12-08.json`。舊檔 `assets/caveduck.css` 是更新資訊的比對基準。
 
-- `styles.css?v=compare-vertical-cards-v1`
-- `app.js?v=compare-vertical-cards-v2`
+本機預覽可執行 `python -m http.server 8000`，再開啟 `http://localhost:8000/`。
+
+HTML 轉換器在瀏覽器本機解析原始文字。靜態站使用預先打包的 parse5 8.1.1（esbuild 0.28.2，入口為 `export { parse, parseFragment } from "parse5";`，輸出為 browser ESM）。授權保留於 `assets/parse5-licenses.txt`。
+
+目前有版本字串的資產：
+
+- `styles.css?v=2026-12-08-migration`
+- `app.js?v=2026-12-08-migration`
+- `css-update.js?v=2026-12-08-migration`
+- `class-selectors.js?v=2026-12-08-migration`
+- `html-converter.js?v=2026-12-08-no-change`
 
 如果樣式或腳本有更新但線上仍顯示舊內容，應同步更新對應的 query string。

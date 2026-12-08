@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML 檢查與轉換 | Caveduck Class Reference</title>
+  <link rel="stylesheet" href="./styles.css?v=2026-12-08-migration">
+  <script src="./class-selectors.js?v=2026-12-08-migration"></script>
+  <script type="module" src="./html-converter.js?v=2026-12-08-no-change"></script>
+</head>
+<body>
+<nav class="ccr-site-nav" aria-label="網站導覽">
+  <a href="./">Class 查詢</a>
+  <a href="./css-update.html">CSS 更新資訊</a>
+  <a href="./html-converter.html" aria-current="page">HTML 檢查與轉換</a>
+</nav>
+  <main class="ccr-update">
+    <header class="ccr-update-intro">
+      <h1>HTML 檢查與轉換</h1>
+      <p>貼上舊卡片的 HTML，找出需調整的 class，勾選要套用的替換。HTML 只在這個瀏覽器中以文字處理。</p>
+    </header>
+    <section class="ccr-update-panel" aria-label="貼上與檢查 HTML">
+      <label class="ccr-tool-field" for="converterInput">原始 HTML</label>
+      <textarea id="converterInput" rows="8" placeholder="貼上角色卡、開場或狀態欄的 HTML" spellcheck="false"></textarea>
+      <div class="ccr-tool-actions"><button id="converterCheck" class="ccr-tool-primary" type="button" disabled>檢查 HTML</button></div>
+      <p id="converterStatus" class="ccr-tool-status" role="status">載入 CSS 資料中…</p>
+    </section>
+
+    <section id="converterReview" class="ccr-update-panel" aria-labelledby="reviewTitle" hidden>
+      <div class="ccr-tool-actions ccr-review-heading">
+        <h2 id="reviewTitle">檢查結果</h2>
+        <button id="selectEquivalent" type="button">選取全部等效替換</button>
+      </div>
+      <ul id="converterIssues" class="ccr-issues"></ul>
+      <details id="converterRetained" hidden>
+        <summary id="converterRetainedSummary">可保留的 class</summary>
+        <ul id="converterRetainedList" class="ccr-issues"></ul>
+      </details>
+    </section>
+
+    <section id="converterCompare" class="ccr-update-panel" aria-labelledby="compareTitle" hidden>
+      <h2 id="compareTitle">比對 HTML</h2>
+      <ul id="converterEdits" class="ccr-issues"></ul>
+      <div class="ccr-compare-source">
+        <label class="ccr-tool-field">轉換前<textarea id="converterBefore" rows="10" readonly spellcheck="false"></textarea></label>
+        <label class="ccr-tool-field">轉換後<textarea id="converterAfter" rows="10" readonly spellcheck="false"></textarea></label>
+      </div>
+      <div class="ccr-tool-actions">
+        <button id="copyConverted" class="ccr-tool-primary" type="button">複製轉換後 HTML</button>
+        <span id="converterCopyStatus" role="status"></span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
