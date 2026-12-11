@@ -23,8 +23,8 @@ const retained = new Map([
   ["py-[6px]", "新版從 padding-block:6px 改為上下各 6px。橫排維持原本間距，直排請核對。"],
   ["rounded-full", "新版仍使用極大的圓角半徑，保留圓形或膠囊形的用法。"],
 ]);
-const updateAsset = "./assets/css-update-2026-12-08.json";
-const cssAsset = "./assets/caveduck-v2026-12-08.css";
+const updateAsset = "./assets/css-update-2026-12-12.json";
+const cssAsset = "./assets/caveduck-v2026-12-12.css";
 const fields = Object.fromEntries([
   "converterInput", "converterCheck", "converterStatus", "converterReview", "selectEquivalent",
   "converterIssues", "converterCompare", "converterEdits", "converterBefore", "converterAfter",

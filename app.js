@@ -1,4 +1,4 @@
-const CSS_URL = "./assets/caveduck-v2026-12-08.css";
+const CSS_URL = "./assets/caveduck-v2026-12-12.css";
 const OBJECT_TEST_PATTERN_URL = "./assets/object-fit-test-pattern.svg";
 const PAGE_SIZE = 80;
 const FAMILY_LIMIT = 20;
@@ -238,6 +238,7 @@ function buildMetadata(item) {
   const usageTags = detectUsageTags(base, declarations, item.name, riskTags);
   return {
     previewType,
+    hasFontFamily: declarations.has("font-family"),
     usageCategory: usageTags[0],
     usageTags,
     riskTags,
@@ -515,6 +516,15 @@ const COPY_BASELINE = [
   "line-height: 1.4",
 ].join("; ");
 
+function fontFamilySample() {
+  return [
+    ["en", "Aa Bb Zz 0123"],
+    ["ko", "한글 글꼴 보기"],
+    ["ja", "かなカナ 日本語"],
+    ["zh-Hant", "繁體中文預覽"],
+  ].map(([lang, text]) => `<span lang="${lang}">${text}</span>`).join("<br>");
+}
+
 const COPY_CHILD_STYLE = "padding: 4px 8px; background: rgba(0,0,0,0.06); border-radius: 3px;";
 
 // 智慧決定複製片段：
@@ -531,7 +541,8 @@ function inlineStyleExampleHtml(item) {
     hasDeclarationLike(dec, /^transition/);
 
   if (needsClass) {
-    return `<span class="${item.name}" style="${COPY_BASELINE};">內容</span>`;
+    const sample = item.hasFontFamily ? fontFamilySample() : "內容";
+    return `<span class="${escapeHtml(item.name)}" style="${COPY_BASELINE};">${sample}</span>`;
   }
 
   // baseline 在前，class CSS 在後 → class 的宣告自動覆蓋需要改的部分
@@ -539,6 +550,9 @@ function inlineStyleExampleHtml(item) {
 
   if (item.previewType === "position-preview") {
     return `<div style="position: relative; display: grid; place-items: center; width: 96px; height: 64px;">\n  <div style="${merged}">內容</div>\n</div>`;
+  }
+  if (item.hasFontFamily) {
+    return `<p style="${escapeHtml(merged)}">${fontFamilySample()}</p>`;
   }
   if (item.previewType === "typography-preview") {
     return `<p style="${merged}">這是一段 Caveduck 文字內容</p>`;
@@ -1090,7 +1104,8 @@ function previewContent(item, large = false) {
     return spacingPreviewMarkup(item, style, large);
   }
   if (item.previewType === "typography-preview") {
-    return `<p class="ccr-preview-subject ccr-text-sample" style="${escapeHtml(style)}">Item text sample that can overflow</p>`;
+    const sample = item.hasFontFamily ? fontFamilySample() : "Item text sample that can overflow";
+    return `<p class="ccr-preview-subject ccr-text-sample" style="${escapeHtml(style)}">${sample}</p>`;
   }
   if (hasObjectPreview(item)) {
     const config = objectPreviewConfig(item);
@@ -1450,7 +1465,11 @@ function previewStyle(item) {
     "text-align: center",
   ];
 
-  if (item.previewType === "typography-preview") base.push("width: 118px", "background-color: #ffffff");
+  if (item.hasFontFamily) {
+    base.push("display: block", "width: min(100%, 156px)", "line-height: 1.45", "background-color: #ffffff");
+  } else if (item.previewType === "typography-preview") {
+    base.push("width: 118px", "background-color: #ffffff");
+  }
   if (item.previewType === "layout-preview") base.push("width: 126px", "gap: 6px");
   if (item.previewType === "box-preview") base.push("width: 72px", "height: 38px", "background-color: rgba(228, 246, 247, 0.42)");
   if (item.previewType === "position-preview" && !declarations.has("position")) base.push("position: relative");

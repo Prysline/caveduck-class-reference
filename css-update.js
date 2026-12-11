@@ -1,4 +1,4 @@
-const indexPath = "./assets/css-update-2026-12-08.json";
+const indexPath = "./assets/css-update-2026-12-12.json";
 const pageSize = 30;
 const query = document.querySelector("#updateQuery");
 const tabs = Array.from(document.querySelectorAll("#updateGroups button"));
