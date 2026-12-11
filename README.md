@@ -41,7 +41,7 @@ HTML 轉換器在瀏覽器本機解析原始文字。靜態站使用預先打包
 目前有版本字串的資產：
 
 - `styles.css?v=2026-12-08-migration`
-- `app.js?v=2026-12-12-0mh`
+- `app.js?v=2026-12-12-font-audit`
 - `css-update.js?v=2026-12-12-0mh`
 - `class-selectors.js?v=2026-12-08-migration`
 - `html-converter.js?v=2026-12-12-0mh`

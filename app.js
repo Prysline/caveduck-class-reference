@@ -1,4 +1,21 @@
 const CSS_URL = "./assets/caveduck-v2026-12-12.css";
+const CAVEDUCK_FONT_AUDIT_PAGE = "https://caveduck.io/en/characters/235d61b8-8506-4ce6-a362-c6692cac65cd";
+const CAVEDUCK_FONT_AUDIT = new Map([
+  ...[
+    "font-arita-dotum", "font-chiron-go-round-tc", "font-chosun-nm", "font-gowun-batang",
+    "font-kyobo-handwriting", "font-lxgw-wenkai-tc", "font-m-plus-rounded-1c", "font-nexon-gothic",
+    "font-ownglyph-jiwoosona", "font-pop-gothic-tc", "font-shippori-mincho",
+    "font-zen-kaku-gothic-new", "font-zen-maru-gothic",
+  ].map((name) => [name, { label: "實測同 font-pretendard", fallback: "font-pretendard" }]),
+  ...["font-cormorant", "font-playfair"].map((name) =>
+    [name, { label: "實測同 font-notoKr", fallback: "font-notoKr" }]),
+  ...["font-pretendard", "font-notoKr", "font-racing"].map((name) =>
+    [name, { label: "實測載入網頁字型", note: "有使用指定的網頁字型。部分文字仍可能由後備字型繪製。" }]),
+  ...["font-biz-udp-gothic", "font-noto-sans-jp", "font-noto-serif-jp", "font-noto-sans-tc", "font-noto-serif-tc"].map((name) =>
+    [name, { label: "實測使用本機字型", note: "測試電腦有安裝指定字型，實際效果會隨裝置的字型而變。" }]),
+  ...["font-sans", "font-serif", "font-mono"].map((name) =>
+    [name, { label: "依裝置選擇字型", note: "每種文字實際使用的字型由瀏覽器依系統字型選擇。" }]),
+]);
 const OBJECT_TEST_PATTERN_URL = "./assets/object-fit-test-pattern.svg";
 const PAGE_SIZE = 80;
 const FAMILY_LIMIT = 20;
@@ -239,6 +256,7 @@ function buildMetadata(item) {
   return {
     previewType,
     hasFontFamily: declarations.has("font-family"),
+    fontAudit: declarations.has("font-family") ? CAVEDUCK_FONT_AUDIT.get(item.name) : undefined,
     usageCategory: usageTags[0],
     usageTags,
     riskTags,
@@ -693,7 +711,7 @@ function renderList(items, total, totalPages) {
           <div class="ccr-summary">
             <span>${escapeHtml(item.declaration)}</span>
             ${calcSummaryMarkup(item)}
-            <span class="ccr-row-tags">${tagMarkup([...item.usageTags.slice(0, 2), ...item.riskTags.slice(0, 1)], true)}</span>
+            <span class="ccr-row-tags">${tagMarkup([...item.usageTags.slice(0, 2), ...item.riskTags.slice(0, 1)], true)}${tagMarkup([item.fontAudit?.label])}</span>
           </div>
           <div class="ccr-mini-preview">${previewMarkup(item)}</div>
         </article>`;
@@ -752,6 +770,7 @@ function compareCardMarkup(item, items = []) {
     <div class="ccr-compare-card-summary">
       <span>${escapeHtml(item.declaration)}</span>
       ${calcSummaryMarkup(item)}
+      ${tagMarkup([item.fontAudit?.label])}
     </div>
   </article>`;
 }
@@ -792,6 +811,17 @@ function selectClass(name) {
   }
 }
 
+function fontAuditDetail(audit) {
+  const result = audit.fallback
+    ? `在這組樣本裡使用的實際字型與 <code>${escapeHtml(audit.fallback)}</code> 相同。`
+    : escapeHtml(audit.note);
+  return `<section class="ccr-detail-section">
+    <h3>鴨答顯示實測</h3>
+    <p>${result}</p>
+    <p>本站製作者於 2026-12-12 以 Windows 的 Chrome 測試英數、韓文、日文與繁中樣本。結果僅供參考。<a href="${CAVEDUCK_FONT_AUDIT_PAGE}">測試用公開角色頁</a></p>
+  </section>`;
+}
+
 function renderDetail() {
   if (!state.selected) return;
   const item = state.selected;
@@ -803,6 +833,7 @@ function renderDetail() {
       <p>${escapeHtml(item.purpose)}</p>
       <div class="ccr-tag-list">${tagMarkup([item.previewType, item.category, ...item.usageTags, ...item.riskTags], true)}</div>
     </section>
+    ${item.fontAudit ? fontAuditDetail(item.fontAudit) : ""}
     <section class="ccr-detail-section">
       <h3>必要搭配</h3>
       ${listMarkup([...item.requirements, ...Array.from(item.conditions, (condition) => "CSS 條件 " + condition)])}
